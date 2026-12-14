@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="portfolio.css">
   <script src="reveals.js" defer></script>
   <script src="api-demo.js" defer></script>
+  <link rel="stylesheet" href="chat.css">
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TRQMFHM3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -182,5 +183,31 @@
   </main>
 
   <footer class="wrap"><span>Umang Sahu · Bengaluru, India</span><a href="#intro">Back to top ↑</a></footer>
+  <aside id="local-chat" aria-label="Portfolio chatbot">
+    <button id="chat-launch" aria-label="Open Ask Umang" aria-controls="chat-panel" aria-expanded="false" title="Ask Umang"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" aria-hidden="true">
+<defs>
+<linearGradient id="owl-shell" x2=".72" y2="1"><stop stop-color="#fff4d7"/><stop offset=".27" stop-color="#f9bc89"/><stop offset=".59" stop-color="#d37459"/><stop offset=".83" stop-color="#924c52"/><stop offset="1" stop-color="#512f44"/></linearGradient>
+<linearGradient id="owl-glass" x2=".4" y2="1"><stop stop-color="#46586b"/><stop offset=".43" stop-color="#182e41"/><stop offset="1" stop-color="#081724"/></linearGradient>
+<radialGradient id="owl-eye"><stop stop-color="#fff"/><stop offset=".42" stop-color="#baffff"/><stop offset=".8" stop-color="#52eaff"/><stop offset="1" stop-color="#00b9f0"/></radialGradient>
+</defs>
+<path d="M12 46Q10 32 16 19L20 9Q21 6 24 9L37 18Q48 15 59 18L74 9Q77 7 78 11L82 27Q90 41 84 60Q80 76 62 81L49 90Q45 93 44 88L43 83Q15 82 12 60Z" fill="url(#owl-shell)" stroke="#714550" stroke-width="1.5"/>
+<path d="m19 24 4-12 10 8m30 1 11-8 3 12" fill="none" stroke="#fff2ce" stroke-width="2" stroke-linecap="round"/>
+<path d="M18 45Q20 29 35 32L47 36L59 32Q76 28 80 43Q84 61 67 67Q57 71 48 65Q34 73 23 64Q16 58 18 45Z" fill="url(#owl-glass)" stroke="#f5ba98" stroke-width="2.3"/>
+<path d="M24 40Q28 34 36 36m23 0q9-3 15 3" fill="none" stroke="#aacddb" opacity=".63" stroke-width="2" stroke-linecap="round"/>
+<g class="owl-eyes" fill="url(#owl-eye)"><ellipse cx="34" cy="50" rx="5.5" ry="8"/><ellipse cx="63" cy="50" rx="5.5" ry="8"/></g>
+<path d="m44 59 4 5 5-5q-4-4-9 0" fill="#f8bf82"/>
+<path d="M30 74q7 5 15 4" fill="none" stroke="#f5c4a0" stroke-linecap="round" opacity=".8"/>
+</svg></button>
+    <section id="chat-panel" hidden aria-labelledby="chat-heading">
+      <div class="chat-header"><h2 id="chat-heading">Ask Umang</h2><button id="chat-close" aria-label="Close chatbot">×</button></div>
+      <div id="chat-consent"><p>This chatbot uses your computer’s processor and memory to generate text. Allow the model to run in your browser for this chat? Your prompts stay on your device.</p>
+        <button id="chat-allow">Allow and start</button> <button id="chat-decline">No thanks</button></div>
+      <form id="chat-form" hidden><label for="chat-prompt">Continue a phrase from my profile</label>
+        <input id="chat-prompt" value="My backend stack" required maxlength="200" autocomplete="off">
+        <button id="chat-send">Generate continuation</button></form>
+      <p id="chat-output" role="status"></p>
+    </section>
+  </aside>
+  <script src="chat.js" defer></script>
 </body>
 </html>
