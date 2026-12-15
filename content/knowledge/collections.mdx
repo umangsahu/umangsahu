@@ -1,0 +1,15 @@
+Choose a Java collection by the operation you do most often. A catalog might use a list to show products in order, a set to track unique categories, and a map to look up a product by ID.
+
+## List, Set, and Map
+
+| Need | Common choice | Behaviour |
+| --- | --- | --- |
+| Indexed access and insertion order | ArrayList | Allows duplicate elements |
+| Unique elements and membership tests | HashSet | Does not guarantee iteration order |
+| Values keyed by an ID | HashMap | Each key maps to one value |
+
+## Apply it to a catalog
+
+Keep a `List<Product>` when displaying ordered search results. Use a `Map<Long, Product>` when you repeatedly look up products by ID. Use a `Set<String>` when you only need distinct category names.
+
+If you need predictable insertion order as well as keyed lookup, consider `LinkedHashMap`. If your keys are custom objects, make sure their `equals` and `hashCode` implementations agree and avoid changing fields that determine their identity while they are stored as keys.

@@ -1,0 +1,10 @@
+:root {
+  --paper: #f7f8f4;
+  --ink: #182a24;
+  --muted: #465b51;
+  --green: #216447;
+  --line: #cdd7cf;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --sans: Inter, system-ui, sans-serif;
+  text-decoration-skip-ink: none;
+}

@@ -1,0 +1,15 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[redirects]]
+  from = "https://umang-sahu.netlify.app/*"
+  to = "https://umang-sahu.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://umang-sahu.netlify.app/*"
+  to = "https://umang-sahu.com/:splat"
+  status = 301
+  force = true

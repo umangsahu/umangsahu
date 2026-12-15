@@ -1,0 +1,13 @@
+A transformer updates a sequence of token vectors through layers. Each layer mixes information across positions with attention and transforms each position’s features with a feed-forward network.
+
+## How attention uses context
+
+Each attention head produces query, key, and value vectors. A query is compared with keys to calculate weights, and the weights determine how much of each value contributes to the result. Several heads can perform this operation in parallel.
+
+## Why position matters
+
+Models use position information to distinguish sequences such as “dog bites man” and “man bites dog.” In a decoder-only language model, causal attention lets a position attend to itself and previous positions. During generation, the model uses the last position’s output to score candidate next tokens.
+
+## Trace one prediction
+
+In “The cat sat on the”, the model can use information from “cat,” “sat,” and their order to score possible continuations. After it adds a token, the longer sequence becomes the context for the next prediction.

@@ -1,0 +1,13 @@
+Dependency injection gives a class the objects it needs through its constructor. Spring manages those objects as beans and supplies the matching dependencies when it creates your application.
+
+## Follow a request
+
+A product controller can receive a `ProductService` in its constructor. That service can receive a `ProductRepository` in its own constructor. The controller handles the HTTP request, the service applies business rules, and the repository reads or writes data.
+
+## What constructor injection changes
+
+The constructor makes required collaborators visible. You can instantiate the service in a unit test and pass a test double for the repository. You only need to start Spring when the behaviour under test depends on framework wiring or the runtime environment.
+
+## Handle multiple implementations
+
+If more than one bean matches a dependency by type, make the choice explicit. Use `@Qualifier` at an injection point when it needs a particular implementation, or use `@Primary` when most injection points should use the same default.

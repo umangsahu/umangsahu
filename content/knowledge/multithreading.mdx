@@ -1,0 +1,13 @@
+Java can run independent work concurrently. An executor gives you a way to submit work and control its lifecycle without creating and managing a thread for each task yourself.
+
+## Separate the work from the threads
+
+Use an executor when multiple tasks can make progress independently. For example, fetching stock levels and category details can happen concurrently if neither request depends on the other. Use a timeout when waiting on results if an upstream delay could hold up the entire response.
+
+## Protect shared state
+
+Reading, incrementing, and writing a counter are three separate operations. Two threads can read the same value and overwrite each other’s update. Use an atomic counter for that operation or synchronize a larger section when several values must change together.
+
+## Plan for cancellation
+
+Cancellation usually relies on cooperation. A task should respond to interruption and stop using resources it no longer needs. Shut down executors when their lifecycle ends and close any resources held by unfinished tasks.

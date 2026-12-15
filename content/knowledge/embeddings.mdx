@@ -1,0 +1,13 @@
+A token ID tells the model which vocabulary entry it received. A token embedding is a row of learned numbers associated with that ID. The model uses these vectors as inputs to its first layer.
+
+## A vector can represent more than one token
+
+A text embedding model can produce one vector for an entire sentence or document. In semantic search, you can compare the query vector with document vectors and retrieve nearby matches. A search for “reset my password” might find a document titled “Recover account access” even when the two phrases share no keywords.
+
+## How to compare vectors
+
+Cosine similarity compares the directions of two vectors. When both vectors have unit length, their dot product gives the same result. The embedding model and its training determine which similarities are meaningful, so test retrieval with examples from your own documents.
+
+## Try comparing two queries
+
+Compare “reset my password” and “change my billing address” against a small help center. Check whether the top result leads to a useful action. For exact error codes and identifiers, compare semantic search with keyword search.
