@@ -183,29 +183,87 @@
   </main>
 
   <footer class="wrap"><span>Umang Sahu · Bengaluru, India</span><a href="#intro">Back to top ↑</a></footer>
-  <aside id="local-chat" aria-label="Portfolio chatbot">
-    <button id="chat-launch" aria-label="Open Ask Umang" aria-controls="chat-panel" aria-expanded="false" title="Ask Umang"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" aria-hidden="true">
-<defs>
-<linearGradient id="owl-shell" x2=".72" y2="1"><stop stop-color="#fff4d7"/><stop offset=".27" stop-color="#f9bc89"/><stop offset=".59" stop-color="#d37459"/><stop offset=".83" stop-color="#924c52"/><stop offset="1" stop-color="#512f44"/></linearGradient>
-<linearGradient id="owl-glass" x2=".4" y2="1"><stop stop-color="#46586b"/><stop offset=".43" stop-color="#182e41"/><stop offset="1" stop-color="#081724"/></linearGradient>
-<radialGradient id="owl-eye"><stop stop-color="#fff"/><stop offset=".42" stop-color="#baffff"/><stop offset=".8" stop-color="#52eaff"/><stop offset="1" stop-color="#00b9f0"/></radialGradient>
-</defs>
-<path d="M12 46Q10 32 16 19L20 9Q21 6 24 9L37 18Q48 15 59 18L74 9Q77 7 78 11L82 27Q90 41 84 60Q80 76 62 81L49 90Q45 93 44 88L43 83Q15 82 12 60Z" fill="url(#owl-shell)" stroke="#714550" stroke-width="1.5"/>
-<path d="m19 24 4-12 10 8m30 1 11-8 3 12" fill="none" stroke="#fff2ce" stroke-width="2" stroke-linecap="round"/>
-<path d="M18 45Q20 29 35 32L47 36L59 32Q76 28 80 43Q84 61 67 67Q57 71 48 65Q34 73 23 64Q16 58 18 45Z" fill="url(#owl-glass)" stroke="#f5ba98" stroke-width="2.3"/>
-<path d="M24 40Q28 34 36 36m23 0q9-3 15 3" fill="none" stroke="#aacddb" opacity=".63" stroke-width="2" stroke-linecap="round"/>
-<g class="owl-eyes" fill="url(#owl-eye)"><ellipse cx="34" cy="50" rx="5.5" ry="8"/><ellipse cx="63" cy="50" rx="5.5" ry="8"/></g>
-<path d="m44 59 4 5 5-5q-4-4-9 0" fill="#f8bf82"/>
-<path d="M30 74q7 5 15 4" fill="none" stroke="#f5c4a0" stroke-linecap="round" opacity=".8"/>
-</svg></button>
-    <section id="chat-panel" hidden aria-labelledby="chat-heading">
-      <div class="chat-header"><h2 id="chat-heading">Ask Umang</h2><button id="chat-close" aria-label="Close chatbot">×</button></div>
-      <div id="chat-consent"><p>This chatbot uses your computer’s processor and memory to generate text. Allow the model to run in your browser for this chat? Your prompts stay on your device. nothing is harmless. believe me!</p>
-        <button id="chat-allow">Allow and start</button> <button id="chat-decline">No thanks</button></div>
-      <form id="chat-form" hidden><label for="chat-prompt">Continue a phrase from my profile</label>
-        <input id="chat-prompt" value="My backend stack" required maxlength="200" autocomplete="off">
-        <button id="chat-send">Generate continuation</button></form>
-      <p id="chat-output" role="status"></p>
+  <aside id="local-chat" data-stage="closed" aria-label="Portfolio chatbot">
+    <button id="chat-launch" type="button" aria-label="Open Ask Umang" aria-controls="chat-panel" aria-expanded="false" title="Ask Umang">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" aria-hidden="true">
+        <defs>
+        <linearGradient id="owl-shell" x2=".72" y2="1"><stop stop-color="#fff4d7"/><stop offset=".27" stop-color="#f9bc89"/><stop offset=".59" stop-color="#d37459"/><stop offset=".83" stop-color="#924c52"/><stop offset="1" stop-color="#512f44"/></linearGradient>
+        <linearGradient id="owl-glass" x2=".4" y2="1"><stop stop-color="#46586b"/><stop offset=".43" stop-color="#182e41"/><stop offset="1" stop-color="#081724"/></linearGradient>
+        <radialGradient id="owl-eye"><stop stop-color="#fff"/><stop offset=".42" stop-color="#baffff"/><stop offset=".8" stop-color="#52eaff"/><stop offset="1" stop-color="#00b9f0"/></radialGradient>
+        </defs>
+        <path d="M12 46Q10 32 16 19L20 9Q21 6 24 9L37 18Q48 15 59 18L74 9Q77 7 78 11L82 27Q90 41 84 60Q80 76 62 81L49 90Q45 93 44 88L43 83Q15 82 12 60Z" fill="url(#owl-shell)" stroke="#714550" stroke-width="1.5"/>
+        <path d="m19 24 4-12 10 8m30 1 11-8 3 12" fill="none" stroke="#fff2ce" stroke-width="2" stroke-linecap="round"/>
+        <path d="M18 45Q20 29 35 32L47 36L59 32Q76 28 80 43Q84 61 67 67Q57 71 48 65Q34 73 23 64Q16 58 18 45Z" fill="url(#owl-glass)" stroke="#f5ba98" stroke-width="2.3"/>
+        <path d="M24 40Q28 34 36 36m23 0q9-3 15 3" fill="none" stroke="#aacddb" opacity=".63" stroke-width="2" stroke-linecap="round"/>
+        <g class="owl-eyes" fill="url(#owl-eye)"><ellipse class="owl-eye-left" cx="34" cy="50" rx="5.5" ry="8"/><ellipse class="owl-eye-right" cx="63" cy="50" rx="5.5" ry="8"/></g>
+        <path d="m44 59 4 5 5-5q-4-4-9 0" fill="#f8bf82"/>
+        <path d="M30 74q7 5 15 4" fill="none" stroke="#f5c4a0" stroke-linecap="round" opacity=".8"/>
+        </svg>
+    </button>
+    <section id="chat-panel" role="dialog" hidden aria-labelledby="chat-heading">
+      <svg class="chat-thread" aria-hidden="true" viewBox="0 0 50 24">
+        <path pathLength="1" d="M31 24C30 10 14 15 14 0"/>
+      </svg>
+      <svg class="chat-rim" aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="none">
+        <path pathLength="1" vector-effect="non-scaling-stroke" d="M352 299H20Q1 299 1 280V20Q1 1 20 1H380Q399 1 399 20V280Q399 299 380 299H352"/>
+      </svg>
+      <div class="chat-sheet">
+        <div class="chat-header">
+          <svg class="chat-sigil" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 16h5c6 0 4-9 10-9h4M11 16h14M11 16c6 0 4 9 10 9h4"/>
+            <circle cx="6" cy="16" r="2.5"/><circle cx="25" cy="7" r="2"/><circle cx="25" cy="16" r="2"/><circle cx="25" cy="25" r="2"/>
+          </svg>
+          <h2 id="chat-heading">Ask Umang</h2>
+          <button id="chat-close" type="button" class="chat-icon-button" aria-label="Close chatbot">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+          </button>
+        </div>
+        <div class="chat-body">
+          <div id="chat-consent" data-stages="consent">
+            <p class="chat-invitation">Choose the owl’s next word.</p>
+            <p id="chat-permission">This chatbot uses your computer’s processor and memory to generate text. Allow the model to run in your browser for this chat? Your prompts stay on your device.</p>
+            <p class="chat-aside">nothing is harmless. believe me!</p>
+            <div class="chat-actions">
+              <button id="chat-allow" class="chat-primary" type="button" aria-describedby="chat-permission">Run on my device <span aria-hidden="true">↗</span></button>
+              <button id="chat-decline" class="chat-text-button" type="button">No thanks</button>
+            </div>
+          </div>
+          <form id="chat-form" hidden data-stages="editing">
+            <label for="chat-prompt">Opening words</label>
+            <input id="chat-prompt" value="My backend stack" required maxlength="200" autocomplete="off" spellcheck="false" aria-describedby="chat-input-hint">
+            <p id="chat-input-hint">Use words from my profile, or pick an opening below.</p>
+            <div class="chat-seeds" aria-label="Suggested openings">
+              <button type="button">My backend stack</button>
+              <button type="button">At Great Learning,</button>
+              <button type="button">I</button>
+            </div>
+            <p id="chat-error" role="alert" hidden></p>
+            <button class="chat-primary" type="submit">Find next words <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="chat-manuscript" hidden data-stages="ranking choosing writing finished">
+            <div class="chat-manuscript-head">
+              <span id="chat-caption">Starting phrase</span>
+              <button id="chat-edit" type="button">Edit phrase</button>
+            </div>
+            <p id="chat-sentence" tabindex="-1"><span id="chat-prefix"></span><mark id="chat-picked" hidden></mark><span id="chat-tail"></span></p>
+          </div>
+          <p id="chat-loading" hidden data-stages="ranking">Finding the next words…</p>
+          <fieldset id="chat-fork" hidden data-stages="choosing">
+            <legend>Choose the next word</legend>
+            <svg class="chat-branches" viewBox="0 0 300 27" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M150 2C150 18 50 5 50 26"/><path pathLength="1" d="M150 2V26"/><path pathLength="1" d="M150 2C150 18 250 5 250 26"/>
+              <circle cx="150" cy="3" r="2.7"/>
+            </svg>
+            <div id="chat-choices"></div>
+            <p class="chat-caption">Percentages show the model’s next-word probabilities.</p>
+          </fieldset>
+          <div id="chat-result-actions" hidden data-stages="finished">
+            <button id="chat-rewind" class="chat-primary" type="button"><span aria-hidden="true">↶</span> Try another word</button>
+            <details id="chat-compare" hidden><summary>Previous continuation</summary><p id="chat-previous"></p></details>
+          </div>
+          <p id="chat-live" class="chat-sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </div>
     </section>
   </aside>
   <script src="chat.js" defer></script>
