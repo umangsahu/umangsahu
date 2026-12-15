@@ -70,7 +70,13 @@
     const id = ++requestId;
     const query = get('question').value.toLowerCase();
     const stop = new Set('what who which where why how when did does do is are was were umang sahu your you his he my the a an in to on for at of about tell me has have and'.split(' '));
-    const terms = new Set((query.match(/[a-z0-9]+/g) || []).filter(word => !stop.has(word)));
+    const normalized = query.replace(/who['’]s/g, 'who is').match(/[a-z0-9]+/g) || [];
+    const terms = new Set(normalized.filter(word => !stop.has(word)));
+    // Recognize an introduction request before discarding the person's name.
+    const subject = '(?:umang(?: sahu)?|you|he)';
+    const introduction = new RegExp('^(?:(?:who (?:is|are)|tell me about) ' + subject +
+      '|umang(?: sahu)?|introduce yourself|tell me about yourself)$');
+    if (introduction.test(normalized.join(' '))) terms.add('introduction');
     let passages;
     try {
       profile ??= loadProfile().catch(error => { profile = undefined; throw error; });
