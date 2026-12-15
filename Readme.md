@@ -2,7 +2,7 @@
 
 I'm a full-stack software developer based in Bengaluru. At Great Learning, I build tools that help teams launch programs and update their websites. My current focus is backend development with Java and Spring Boot.
 
-[LinkedIn](https://linkedin.com/in/umangsahu) · [Résumé source](portfolio/resume.html)
+[LinkedIn](https://linkedin.com/in/umangsahu) · [Résumé source](app/resume/page.js)
 
 ## Work experience
 
@@ -14,7 +14,8 @@ I'm a full-stack software developer based in Bengaluru. At Great Learning, I bui
 
 ## Projects
 
-- **[Portfolio website](portfolio/index.html)** — Source code for my single-page portfolio.
+- **[Portfolio website](app/page.js)** — Next.js portfolio with an interactive catalog API demo.
+- **[Learning Notes](app/knowledge/page.js)** — Guides on AI, Java, Spring Boot, and system design.
 - **[Product Service](https://github.com/umangsahu/product-service)** — Spring Boot REST API for products and categories, backed by MySQL and Spring Data JPA.
 
 ## Skills
@@ -27,3 +28,10 @@ I'm a full-stack software developer based in Bengaluru. At Great Learning, I bui
 | Databases | MySQL, PostgreSQL, MongoDB |
 | Cloud and tooling | AWS (EC2, S3), Docker, Git, GitHub Actions |
 | Engineering | System design, microservices, design patterns, unit testing, TDD, CI/CD, performance optimization |
+## Run locally
+
+Install dependencies with `npm ci` and start the development server with `npm run dev`. The portfolio is at `http://localhost:3000/` and Learning Notes is at `http://localhost:3000/knowledge`.
+
+Run `npm run build` to generate the production site and `npm start` to preview it. Netlify uses the build settings in `netlify.toml`.
+
+Add a topic to `app/knowledge/topics.js`, write its MDX article in `content/knowledge/`, and register the article in the topic route. The catalog supplies the navigation, static routes, metadata, related links, and sitemap.

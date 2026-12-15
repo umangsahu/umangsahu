@@ -1,0 +1,13 @@
+Opening a URL can involve naming, connection setup, encryption, and application data. Tracing those steps makes it easier to identify where a request slows down.
+
+## Resolve and connect
+
+The browser needs an address for the hostname. It may get one from a cache or use DNS. It then connects or reuses an existing connection. HTTPS authenticates the server during TLS setup. HTTP/3 runs over QUIC, which integrates TLS.
+
+## Send the HTTP request
+
+The request carries a method, path, and headers. A proxy, CDN, or application can return a response. The browser uses its status, headers, and body to decide what to render, cache, or fetch next.
+
+## Inspect the timing
+
+In your browser’s network panel, compare the first request with a repeat navigation. Connection reuse can eliminate setup work. A slow time to first byte can also reflect network delays or time spent waiting for the server to respond.

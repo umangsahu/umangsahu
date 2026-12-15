@@ -1,0 +1,13 @@
+A load balancer accepts requests and routes them to a set of backends. Keeping multiple backends available helps the service absorb traffic and continue serving if one instance fails.
+
+## Choose a routing rule
+
+Round robin cycles through available instances. Least-connections routing prefers an instance with fewer active connections. The choice matters when requests take very different amounts of time or when instances have different capacity.
+
+## Route only to healthy backends
+
+Health checks determine whether an instance remains eligible for traffic. When removing an instance for maintenance, connection draining can let in-flight requests finish before the instance shuts down.
+
+## Follow a failed request
+
+If a product instance fails, new requests should move to healthy instances after the health check detects the failure. Be careful with retries. Repeating a write can create duplicate effects unless the application handles repeated requests safely.

@@ -1,0 +1,22 @@
+import TokenWalkthrough from "../../app/knowledge/token-walkthrough";
+
+<figure className="token-preview">
+  <p>I love programming</p>
+  <span className="token-preview-arrow" aria-hidden="true">↓</span>
+  <div className="example-tokens" aria-label="Four example pieces: I, space love, space program, ming">
+    <span>I</span><span>␣love</span><span>␣program</span><span>ming</span>
+  </div>
+  <figcaption>Illustrative split. The symbol ␣ marks a space.</figcaption>
+</figure>
+
+## How does tokenization work?
+
+A tokenizer divides text into pieces from a vocabulary. Each piece has a numerical ID. For example, with the `cl100k_base` tokenizer, `hello world` maps to `[15339, 1917]`. The second piece includes the space before “world.”
+
+During tokenizer training, byte-pair encoding repeatedly combines frequent adjacent pieces. After training, the tokenizer follows those learned merge rules to encode new text. A language model uses the resulting IDs as input and predicts the next ID from the same vocabulary.
+
+## Try it yourself
+
+Follow one prompt through tokenization, embeddings, attention, and sampling. Then run the first few vocabulary merges yourself.
+
+<TokenWalkthrough />

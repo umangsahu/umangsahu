@@ -1,0 +1,13 @@
+Retrieval-augmented generation supplies relevant documents to a language model before it answers. It is useful when answers depend on information that changes or lives in a separate knowledge base.
+
+## From a question to an answer
+
+1. Split your source documents into passages and index them with useful metadata such as the source URL.
+2. Search for passages that match the question. Use keyword search, embeddings, or both.
+3. Give the model the question and the selected passages. Ask it to cite the sources it uses and explain when the passages are insufficient.
+
+## Check retrieval and answers separately
+
+If an answer is wrong, check whether the correct passage was actually retrieved. Then check whether the answer follows that passage. These checks help you decide whether to improve indexing and ranking or change how you assemble the prompt.
+
+For example, a question about refund deadlines should retrieve the relevant policy and its effective date. A similarly worded policy for a different product can lead to the wrong answer even when the citation is formatted correctly.

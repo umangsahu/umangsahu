@@ -1,0 +1,15 @@
+A cache keeps a previously computed result close to where it is used. In a product API, a cached response can bypass a database query for popular products.
+
+## Walk through cache-aside
+
+1. Look up the product using a stable cache key.
+2. On a hit, use the stored result.
+3. On a miss, read the product from the database, fill the cache, and return the result.
+
+## Decide how long data can be stale
+
+A time to live limits how long an entry stays in the cache. When the application updates the product, it can invalidate the cached copy after the database change succeeds. A fast-changing price may need a shorter tolerance for stale data than a description.
+
+## Measure the trade-off
+
+Track latency, cache hit rate, and load on the database together. If a popular entry expires while many requests arrive, a burst of misses can overwhelm the origin. Coordinating refreshes for the same key can reduce that burst.

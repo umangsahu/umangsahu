@@ -1,0 +1,13 @@
+A database index helps the database locate matching rows. A transaction groups operations so they can commit together or roll back together. Both influence how a backend behaves under load.
+
+## Pick an index for the query
+
+If the API often looks up orders by `customer_id`, an index on that column may help. Check the actual query plan with `EXPLAIN`. Indexes take space and must be maintained on writes, so add them for measured access patterns.
+
+## Group related writes
+
+When transferring a balance, debit and credit belong in the same transaction. If either write fails, roll back both. Isolation controls what concurrent transactions can observe. The right level depends on the invariants your feature needs to preserve.
+
+## Check concurrent requests
+
+Test two updates against the same balance. An application that reads a value and writes back a computed replacement can overwrite a competing update unless it uses an appropriate database operation, lock, or conflict check.

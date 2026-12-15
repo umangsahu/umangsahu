@@ -1,0 +1,31 @@
+{
+  "name": "umang-sahu-portfolio",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/umangsahu/umangsahu.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/umangsahu/umangsahu/issues"
+  },
+  "homepage": "https://github.com/umangsahu/umangsahu#readme",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@mdx-js/loader": "3.1.1",
+    "@mdx-js/react": "3.1.1",
+    "@next/mdx": "16.5.2",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remark-gfm": "4.0.1"
+  },
+  "private": true
+}
