@@ -238,3 +238,7 @@
     67% { transform: scaleY(.1); }
   }
 }
+#chat-qa { display: grid; gap: .75rem; }
+#chat-question { width: 100%; padding: .7rem; border: 1px solid var(--line); border-radius: .55rem; font: inherit; }
+#chat-qa button { justify-self: start; }
+#chat-answer { overflow-wrap: anywhere; }

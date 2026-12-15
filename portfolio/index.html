@@ -220,7 +220,7 @@
         </div>
         <div class="chat-body">
           <div id="chat-consent" data-stages="consent">
-            <p class="chat-invitation">Choose the owl’s next word.</p>
+            <p class="chat-invitation">Ask about my work.</p>
             <p id="chat-permission">This chatbot uses your computer’s processor and memory to generate text. Allow the model to run in your browser for this chat? Your prompts stay on your device.</p>
             <p class="chat-aside">nothing is harmless. believe me!</p>
             <div class="chat-actions">
@@ -228,6 +228,14 @@
               <button id="chat-decline" class="chat-text-button" type="button">No thanks</button>
             </div>
           </div>
+          <form id="chat-qa" data-stages="questions" hidden>
+            <label for="chat-question">Ask a question</label>
+            <input id="chat-question" placeholder="What did Umang build?" required maxlength="300">
+            <button class="chat-primary">Ask</button>
+            <div role="status"><p id="chat-answer"></p><a id="chat-source" hidden></a></div>
+            <button id="chat-demo" class="chat-text-button" type="button">Try the next-word demo →</button>
+          </form>
+          <button type="button" class="chat-text-button" id="chat-back" hidden data-stages="editing ranking choosing writing finished">← Ask a question</button>
           <form id="chat-form" hidden data-stages="editing">
             <label for="chat-prompt">Opening words</label>
             <input id="chat-prompt" value="I build REST" required maxlength="200" autocomplete="off" spellcheck="false" aria-describedby="chat-input-hint">
@@ -266,6 +274,6 @@
       </div>
     </section>
   </aside>
-  <script src="chat.js?v=2" defer></script>
+  <script src="chat.js?v=3" defer></script>
 </body>
 </html>
