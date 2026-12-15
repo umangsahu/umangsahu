@@ -159,3 +159,15 @@
 #chat-question { width: 100%; padding: .7rem; border: 1px solid var(--line); border-radius: .55rem; font: inherit; }
 #chat-qa button { justify-self: start; }
 #chat-answer { overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #chat-qa [aria-busy="true"] #chat-answer::after {
+    content: '';
+    display: inline-block;
+    height: .9em;
+    width: 2px;
+    margin-left: .16em;
+    background: var(--green);
+    vertical-align: -.08em;
+  }
+}

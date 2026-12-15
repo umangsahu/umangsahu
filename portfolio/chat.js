@@ -6,6 +6,33 @@
   let allowed = false;
   let profile;
   let requestId = 0;
+  let revealTimer;
+
+  function clearAnswer() {
+    clearTimeout(revealTimer);
+    get('answer').textContent = '';
+    get('answer').parentElement.setAttribute('aria-busy', 'false');
+    get('source').hidden = true;
+  }
+
+  function revealAnswer(text, showSource) {
+    const answer = get('answer');
+    const words = text.split(/\s+/);
+    let count = 0;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function write() {
+      count = motion.matches ? words.length : count + 1;
+      answer.textContent = words.slice(0, count).join(' ');
+      if (count < words.length) {
+        revealTimer = setTimeout(write, 45);
+      } else {
+        get('source').hidden = !showSource;
+        answer.parentElement.setAttribute('aria-busy', 'false');
+      }
+    }
+    answer.parentElement.setAttribute('aria-busy', 'true');
+    write();
+  }
 
   function show(stage) {
     root.dataset.stage = stage;
@@ -20,8 +47,7 @@
     allowed = false;
     requestId++;
     get('qa').reset();
-    get('answer').textContent = '';
-    get('source').hidden = true;
+    clearAnswer();
     show('closed');
     launch.focus();
   }
@@ -68,6 +94,7 @@
     event.preventDefault();
     if (!allowed) return;
     const id = ++requestId;
+    clearAnswer();
     const query = get('question').value.toLowerCase();
     const stop = new Set('what who which where why how when did does do is are was were umang sahu your you his he my the a an in to on for at of about tell me has have and'.split(' '));
     const normalized = query.replace(/who['’]s/g, 'who is').match(/[a-z0-9]+/g) || [];
@@ -96,13 +123,13 @@
       }
     }
     const best = passages.reduce((top, item) => item.score > top.score ? item : top);
-    get('answer').textContent = best?.score ? best.text : 'I couldn’t find that detail in my portfolio. Try asking about a project, skill or employer.';
+    const reply = best?.score ? best.text : 'I couldn’t find that detail in my portfolio. Try asking about a project, skill or employer.';
     const link = get('source');
-    link.hidden = !best?.score;
     if (best?.score) {
       link.href = best.section ? '#' + best.section : 'Umang-Sahu-Profile.md';
       link.textContent = 'Read ' + best.label;
     }
+    revealAnswer(reply, Boolean(best?.score));
   };
   get('source').onclick = () => closeChat();
 })();
