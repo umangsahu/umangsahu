@@ -221,7 +221,7 @@
         <div class="chat-body">
           <div id="chat-consent" data-stages="consent">
             <p class="chat-invitation">Ask about my work.</p>
-            <p id="chat-permission">This chatbot uses your computer’s processor and memory to generate text. Allow the model to run in your browser for this chat? Your prompts stay on your device.</p>
+            <p id="chat-permission">Allow the owl to use your device to search this portfolio for answers? Your questions stay in your browser.</p>
             <p class="chat-aside">nothing is harmless. believe me!</p>
             <div class="chat-actions">
               <button id="chat-allow" class="chat-primary" type="button" aria-describedby="chat-permission">Run on my device <span aria-hidden="true">↗</span></button>
@@ -233,47 +233,11 @@
             <input id="chat-question" placeholder="What did Umang build?" required maxlength="300">
             <button class="chat-primary">Ask</button>
             <div role="status"><p id="chat-answer"></p><a id="chat-source" hidden></a></div>
-            <button id="chat-demo" class="chat-text-button" type="button">Try the next-word demo →</button>
           </form>
-          <button type="button" class="chat-text-button" id="chat-back" hidden data-stages="editing ranking choosing writing finished">← Ask a question</button>
-          <form id="chat-form" hidden data-stages="editing">
-            <label for="chat-prompt">Opening words</label>
-            <input id="chat-prompt" value="I build REST" required maxlength="200" autocomplete="off" spellcheck="false" aria-describedby="chat-input-hint">
-            <p id="chat-input-hint">This model learned from my portfolio. Use its words or pick an opening below.</p>
-            <div class="chat-seeds" aria-label="Suggested openings">
-              <button type="button">I build REST</button>
-              <button type="button">At Great Learning,</button>
-              <button type="button">I</button>
-            </div>
-            <p id="chat-error" role="alert" hidden></p>
-            <button class="chat-primary" type="submit">Find next words <span aria-hidden="true">→</span></button>
-          </form>
-          <div class="chat-manuscript" hidden data-stages="ranking choosing writing finished">
-            <div class="chat-manuscript-head">
-              <span id="chat-caption">Starting phrase</span>
-              <button id="chat-edit" type="button">Edit phrase</button>
-            </div>
-            <p id="chat-sentence" tabindex="-1"><span id="chat-prefix"></span><mark id="chat-picked" hidden></mark><span id="chat-tail"></span></p>
-          </div>
-          <p id="chat-loading" hidden data-stages="ranking">Finding the next words…</p>
-          <fieldset id="chat-fork" hidden data-stages="choosing">
-            <legend>Choose the next word</legend>
-            <svg class="chat-branches" viewBox="0 0 300 27" preserveAspectRatio="none" aria-hidden="true">
-              <path pathLength="1" d="M150 2C150 18 50 5 50 26"/><path pathLength="1" d="M150 2V26"/><path pathLength="1" d="M150 2C150 18 250 5 250 26"/>
-              <circle cx="150" cy="3" r="2.7"/>
-            </svg>
-            <div id="chat-choices"></div>
-            <p class="chat-caption">Percentages show the model’s next-word probabilities.</p>
-          </fieldset>
-          <div id="chat-result-actions" hidden data-stages="finished">
-            <button id="chat-rewind" class="chat-primary" type="button"><span aria-hidden="true">↶</span> Try another word</button>
-            <details id="chat-compare" hidden><summary>Previous continuation</summary><p id="chat-previous"></p></details>
-          </div>
-          <p id="chat-live" class="chat-sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
         </div>
       </div>
     </section>
   </aside>
-  <script src="chat.js?v=3" defer></script>
+  <script src="chat.js?v=4" defer></script>
 </body>
 </html>
