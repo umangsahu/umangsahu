@@ -1,6 +1,12 @@
 [build]
+  base = "."
   command = "npm run build"
-  publish = ".next"
+  publish = "out"
+
+[build.environment]
+  PORTFOLIO_STATIC_EXPORT = "true"
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+  NODE_VERSION = "22"
 
 [[redirects]]
   from = "https://umang-sahu.netlify.app/*"
@@ -13,3 +19,18 @@
   to = "https://umang-sahu.com/:splat"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/resume.html"
+  to = "/resume/"
+  status = 301
+
+[[redirects]]
+  from = "/token-generation.html"
+  to = "/knowledge/artificial-intelligence/tokenization/"
+  status = 301
+
+[[redirects]]
+  from = "/token-generation"
+  to = "/knowledge/artificial-intelligence/tokenization/"
+  status = 301

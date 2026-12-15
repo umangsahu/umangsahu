@@ -32,6 +32,6 @@ I'm a full-stack software developer based in Bengaluru. At Great Learning, I bui
 
 Install dependencies with `npm ci` and start the development server with `npm run dev`. The portfolio is at `http://localhost:3000/` and Learning Notes is at `http://localhost:3000/knowledge`.
 
-Run `npm run build` to generate the production site and `npm start` to preview it. Netlify uses the build settings in `netlify.toml`.
+Run `npm run build` to generate the production site and `npm start` to preview it. Netlify builds from the repository root and publishes the static `out` directory. To reproduce that export locally, run `PORTFOLIO_STATIC_EXPORT=true npm run build`.
 
 Add a topic to `app/knowledge/topics.js`, write its MDX article in `content/knowledge/`, and register the article in the topic route. The catalog supplies the navigation, static routes, metadata, related links, and sitemap.

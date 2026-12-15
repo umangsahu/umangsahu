@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { pageMetadata, siteUrl } from "../../../site";
+import { canonicalUrl, pageMetadata, siteUrl } from "../../../site";
 import Breadcrumbs from "../../breadcrumbs";
 import DocsShell from "../../docs-shell";
 import { knowledgeName, knowledgePath, topics } from "../../topics";
@@ -49,8 +49,8 @@ export default async function TopicPage({ params }) {
     author: { "@type": "Person", name: "Umang Sahu", url: siteUrl },
     headline: topic.title,
     description: topic.description,
-    url: new URL(topic.path, siteUrl).href,
-    mainEntityOfPage: new URL(topic.path, siteUrl).href,
+    url: canonicalUrl(topic.path),
+    mainEntityOfPage: canonicalUrl(topic.path),
   };
 
   return (

@@ -1,4 +1,4 @@
-import { siteUrl } from "../site";
+import { canonicalUrl } from "../site";
 
 export default function Breadcrumbs({ items }) {
   const schema = {
@@ -8,7 +8,7 @@ export default function Breadcrumbs({ items }) {
       "@type": "ListItem",
       position: index + 1,
       name,
-      item: new URL(path, siteUrl).href,
+      item: canonicalUrl(path),
     })),
   };
 
