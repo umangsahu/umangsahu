@@ -8,7 +8,7 @@ let fork;
 let latestRequest;
 
 async function loadModel() {
-  const response = await fetch('chat-weights.json');
+  const response = await fetch('chat-weights.json', {cache: 'no-cache'});
   if (!response.ok) throw new Error('Model download failed');
   const {words, weights} = await response.json();
   for (const [key, data] of Object.entries(weights)) {
@@ -94,13 +94,25 @@ function topThree(logits, words) {
     .map(id => ({word: words[id], probability: exp[id] / total}));
 }
 
+function lookupWord(token, words) {
+  const exact = words.indexOf(token);
+  if (exact >= 0) return exact;
+  const folded = token.toLowerCase();
+  const caseMatch = words.findIndex(word => word.toLowerCase() === folded);
+  if (caseMatch >= 0) return caseMatch;
+  // Paste-friendly matching keeps internal punctuation in names such as Next.js.
+  const clean = word => word.toLowerCase().normalize('NFKC')
+    .replace(/^[“”‘’"'(]+|[“”‘’"').,!?;:]+$/gu, '');
+  const target = clean(token);
+  return target ? words.findIndex(word => clean(word) === target) : -1;
+}
+
 function rank(request, model) {
   fork = undefined;
   const {words, weights} = model;
   const ids = [];
   for (const token of request.prompt.trim().split(/\s+/)) {
-    let id = words.indexOf(token);
-    if (id < 0) id = words.findIndex(word => word.toLowerCase() === token.toLowerCase());
+    const id = lookupWord(token, words);
     if (id < 0) {
       postMessage({type: 'input-error', id: request.id, message: '“' + token + '” is outside my vocabulary. Pick an opening below or edit the phrase.'});
       return;

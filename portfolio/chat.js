@@ -142,7 +142,7 @@
     if (!allowed) return;
     try {
       if (!worker) {
-        const instance = new Worker('chat-worker.js');
+        const instance = new Worker('chat-worker.js?v=2');
         worker = instance;
         instance.onmessage = event => {
           if (worker === instance) acceptReply(event.data);
