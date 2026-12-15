@@ -48,16 +48,16 @@
     const markdown = await response.text();
     const sections = {Introduction: 'intro', Projects: 'work', Experience: 'experience', About: 'about', Skills: 'skills', Contact: 'contact'};
     const passages = [];
-    let label;
     for (const block of markdown.trim().split(/\n(?=## )/)) {
       const [heading, ...entries] = block.split(/^### /m);
-      label = heading.trim().replace(/^## /, '');
+      const label = heading.trim().replace(/^## /, '');
       for (const entry of entries) {
         const [question, ...lines] = entry.trim().split('\n');
         const text = lines.join(' ').trim();
         if (!text) continue;
         const tokens = new Set((label + ' ' + question + ' ' + text).toLowerCase().match(/[a-z0-9]+/g));
-        passages.push({text, tokens, label, section: sections[label]});
+        const keywords = new Set(question.toLowerCase().match(/[a-z0-9]+/g));
+        passages.push({text, tokens, keywords, label, section: sections[label]});
       }
     }
     if (!passages.length) throw new Error('Empty profile');
@@ -86,7 +86,7 @@
     for (const item of passages) {
       item.score = 0;
       for (const term of terms) {
-        if (item.tokens.has(term)) item.score += 1 / passages.filter(p => p.tokens.has(term)).length;
+        if (item.tokens.has(term)) item.score += (item.keywords.has(term) ? 2 : 1) / passages.filter(p => p.tokens.has(term)).length;
       }
     }
     const best = passages.reduce((top, item) => item.score > top.score ? item : top);
