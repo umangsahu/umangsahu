@@ -32,6 +32,10 @@ From July 2024 to August 2025, I worked as a software developer at MountBlue, as
 
 ### Where did Umang start his career?
 
+I started my career at MountBlue Technologies in July 2024 as a software developer, working on assignment at Great Learning.
+
+### What did Umang do at Time Wheel Online?
+
 I built web interfaces as a frontend developer at Time Wheel Online from June 2023 to March 2024.
 
 ## About
