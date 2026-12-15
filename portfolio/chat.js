@@ -4,6 +4,8 @@
   const launch = get('launch');
   const panel = get('panel');
   let allowed = false;
+  let profile;
+  let requestId = 0;
 
   function show(stage) {
     root.dataset.stage = stage;
@@ -16,6 +18,7 @@
 
   function closeChat() {
     allowed = false;
+    requestId++;
     get('qa').reset();
     get('answer').textContent = '';
     get('source').hidden = true;
@@ -39,42 +42,59 @@
     show('questions');
     get('question').focus();
   });
-  get('qa').onsubmit = event => {
+  async function loadProfile() {
+    const response = await fetch('Umang-Sahu-Profile.md', {cache: 'no-cache'});
+    if (!response.ok) throw new Error('Profile unavailable');
+    const markdown = await response.text();
+    const sections = {Introduction: 'intro', Projects: 'work', Experience: 'experience', About: 'about', Skills: 'skills', Contact: 'contact'};
+    const passages = [];
+    let label;
+    for (const block of markdown.trim().split(/\n(?=## )/)) {
+      const [heading, ...entries] = block.split(/^### /m);
+      label = heading.trim().replace(/^## /, '');
+      for (const entry of entries) {
+        const [question, ...lines] = entry.trim().split('\n');
+        const text = lines.join(' ').trim();
+        if (!text) continue;
+        const tokens = new Set((label + ' ' + question + ' ' + text).toLowerCase().match(/[a-z0-9]+/g));
+        passages.push({text, tokens, label, section: sections[label]});
+      }
+    }
+    if (!passages.length) throw new Error('Empty profile');
+    return passages;
+  }
+
+  get('qa').onsubmit = async event => {
     event.preventDefault();
     if (!allowed) return;
+    const id = ++requestId;
     const query = get('question').value.toLowerCase();
     const stop = new Set('what who which where why how when did does do is are was were umang sahu your you his he my the a an in to on for at of about tell me has have and'.split(' '));
     const terms = new Set((query.match(/[a-z0-9]+/g) || []).filter(word => !stop.has(word)));
-    const passages = [];
-    function add(selector, aliases, section, label) {
-      for (const node of document.querySelectorAll(selector)) {
-        const text = node.matches('#skills > div')
-          ? node.querySelector('h3').textContent + ' — ' + Array.from(node.querySelectorAll('li'), li => li.textContent).join(', ')
-          : node.textContent.trim();
-        const context = node.closest('article, #experience li')?.querySelector('h3')?.textContent || '';
-        const tokens = new Set((text + ' ' + context + ' ' + aliases).toLowerCase().match(/[a-z0-9]+/g));
-        passages.push({text, tokens, section, label});
+    let passages;
+    try {
+      profile ??= loadProfile().catch(error => { profile = undefined; throw error; });
+      passages = await profile;
+    } catch {
+      if (allowed && id === requestId) {
+        get('answer').textContent = 'The profile could not load. Please try again.';
+        get('source').hidden = true;
       }
+      return;
     }
-    add('#work article > p:not(.meta)', 'build built projects project', 'work', 'Projects');
-    add('#work details li', 'contributions', 'work', 'Projects');
-    add('#experience li p', 'jobs experience employer', 'experience', 'Experience');
-    add('#skills > div', 'skills technologies stack', 'about', 'Skills');
-    add('#about .about-copy', 'background career', 'about', 'About');
-    add('#intro .intro, #intro .role', 'introduction', 'intro', 'Introduction');
+    if (!allowed || id !== requestId) return;
     for (const item of passages) {
       item.score = 0;
       for (const term of terms) {
         if (item.tokens.has(term)) item.score += 1 / passages.filter(p => p.tokens.has(term)).length;
       }
     }
-    passages.sort((a,b) => b.score - a.score);
-    const best = passages[0];
+    const best = passages.reduce((top, item) => item.score > top.score ? item : top);
     get('answer').textContent = best?.score ? best.text : 'I couldn’t find that detail in my portfolio. Try asking about a project, skill or employer.';
     const link = get('source');
     link.hidden = !best?.score;
     if (best?.score) {
-      link.href = '#' + best.section;
+      link.href = best.section ? '#' + best.section : 'Umang-Sahu-Profile.md';
       link.textContent = 'Read ' + best.label;
     }
   };
